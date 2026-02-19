@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brij | Beverage Distribution Hub</title>
+    <style>
+        /* CSS STYLES */
+        :root {
+            --primary: #0a2351; /* Deep Navy */
+            --accent: #d4af37;  /* Gold */
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --text: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li { margin-left: 25px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        nav ul li a:hover { color: var(--accent); }
+
+        /* Hero Section */
+        #home {
+            height: 60vh;
+            background: linear-gradient(rgba(10, 35, 81, 0.8), rgba(10, 35, 81, 0.8)), 
+                        url('https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+
+        #home h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        #home p { font-size: 1.2rem; color: #cbd5e0; }
+
+        /* General Section Layout */
+        section { padding: 80px 10%; }
+        h2 { 
+            text-align: center; 
+            font-size: 2.5rem; 
+            margin-bottom: 40px; 
+            color: var(--primary);
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto;
+        }
+
+        /* Product Table Styling */
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .inventory-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .inventory-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+
+        .product-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 4px;
+            background: #f9f9f9;
+        }
+
+        .price-buy { color: #2d3748; font-weight: 600; }
+        .price-sell { color: #2f855a; font-weight: bold; font-size: 1.1rem; }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            border-top: 5px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+
+        button:hover { background: var(--accent); color: var(--primary); }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container { grid-template-columns: 1fr; }
+            #home h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">BRIJ</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#inventory">Inventory</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <h1>Brij Beverage Hub</h1>
+        <p>Your Bridge Between Top Breweries and Local Retailers</p>
+    </section>
+
+    <section id="inventory">
+        <h2>Stock & Pricing List</h2>
+        <p style="text-align: center; margin-bottom: 20px; color: #666;">Current bulk prices for our registered retail partners.</p>
+        
+        <table class="inventory-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Brewery</th>
+                    <th>Merchant Price (Crate/Case)</th>
+                    <th>Retail Selling Price</th>
+                    <th>Profit Margin</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1618885472118-24c80356ed7d?w=100" class="product-img" alt="Hero Lager">
+                        <strong>Hero Lager</strong>
+                    </td>
+                    <td>International Brewery</td>
+                    <td class="price-buy">₦4,200</td>
+                    <td class="price-sell">₦4,800</td>
+                    <td style="color: green;">+ ₦600</td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1597075091409-906f3325e655?w=100" class="product-img" alt="Eagle Lager">
+                        <strong>Eagle Lager</strong>
+                    </td>
+                    <td>International Brewery</td>
+                    <td class="price-buy">₦3,950</td>
+                    <td class="price-sell">₦4,500</td>
+                    <td style="color: green;">+ ₦550</td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1624552184280-9e9631bbeee9?w=100" class="product-img" alt="Malta Guinness">
+                        <strong>Malta Guinness</strong>
+                    </td>
+                    <td>Guinness/Nigeria Brewery</td>
+                    <td class="price-buy">₦5,100</td>
+                    <td class="price-sell">₦5,800</td>
+                    <td style="color: green;">+ ₦700</td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?w=100" class="product-img" alt="Soft Drinks">
+                        <strong>Assorted Soft Drinks</strong>
+                    </td>
+                    <td>International Brands</td>
+                    <td class="price-buy">₦3,200</td>
+                    <td class="price-sell">₦3,850</td>
+                    <td style="color: green;">+ ₦650</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="services">
+        <h2>What Brij Does</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Bulk Procurement</h3>
+                <p>We source directly from international and Nigerian breweries to ensure the lowest merchant prices for our partners.</p>
+            </div>
+            <div class="service-card">
+                <h3>Retail Supply</h3>
+                <p>Consistent stock supply for retailers, bars, and hotels. We bridge the gap so you never run out of inventory.</p>
+            </div>
+            <div class="service-card">
+                <h3>Logistics & Delivery</h3>
+                <p>Fast and safe transportation of glass crates and aluminum cans to your doorstep across the region.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Order Now</h2>
+        <div class="contact-container">
+            <div>
+                <h3>Business Information</h3>
+                <p>Ready to stock up? Fill out the request form or visit our warehouse.</p>
+                <br>
+                <p><strong>Location:</strong> Beverage Hub, Warehouse B4, Lagos/Abuja</p>
+                <p><strong>Phone:</strong> +234 800-BRIJ-HUB</p>
+                <p><strong>Email:</strong> sales@brij-drinks.com</p>
+            </div>
+            <div>
+                <form>
+                    <input type="text" placeholder="Your Business Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <select required style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 5px; border: 1px solid #ddd;">
+                        <option value="">Select Product to Order</option>
+                        <option>Hero Lager</option>
+                        <option>Eagle Lager</option>
+                        <option>Malta Guinness</option>
+                        <option>Mixed Stock</option>
+                    </select>
+                    <textarea rows="4" placeholder="Quantity and special instructions..."></textarea>
+                    <button type="submit">Send Order Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Brij Distribution. All Rights Reserved.</p>
+        <p>Built for the beverage supply chain.</p>
+    </footer>
+
+</body>
+</html>
